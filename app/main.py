@@ -44,6 +44,8 @@ def broadcast_update(account_id: str, message: Dict) -> None:
             # schedule async send to avoid blocking
             import asyncio
 
+import utils.transport
+import utils.session
             asyncio.create_task(ws.send_json(message))
         except Exception:
             try:
